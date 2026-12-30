@@ -19,6 +19,9 @@ function Root() {
   const go = useCallback((to: string) => {
     if (!hashMode) history.pushState(null, '', to)
     setPath(to)
+    // same link again: the path does not change, so scroll here
+    const anchor = to.split('#')[1]
+    if (anchor) document.getElementById(anchor)?.scrollIntoView()
   }, [])
   useEffect(() => {
     const [clean, anchor] = path.split('#')

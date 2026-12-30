@@ -10,7 +10,13 @@ for (const [path, [title, desc]] of Object.entries(meta)) {
 <meta property="og:title" content="${esc(title)}" /><meta property="og:description" content="${esc(desc)}" />
 <meta property="og:url" content="${url}" /><meta property="og:image" content="${SITE_URL}/og.png" />
 <meta name="twitter:card" content="summary_large_image" />`
-  if (path === '/') head += `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'MERIDIAN', slogan: TAGLINE, url: SITE_URL, email: 'madebymeridian.in@gmail.com', sameAs: ['https://www.instagram.com/madebymeridian.in/'], logo: SITE_URL + '/favicon.png' })}</script>`
+  if (path === '/') {
+    const alternateName = ['Made by Meridian', 'madebymeridian', 'madebymeridian.in']
+    head += `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/', name: 'MERIDIAN', alternateName, publisher: { '@id': SITE_URL + '/#org' } },
+      { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'MERIDIAN', alternateName, url: SITE_URL + '/', slogan: TAGLINE, logo: SITE_URL + '/favicon.png', email: 'madebymeridian.in@gmail.com', sameAs: ['https://www.instagram.com/madebymeridian.in/'] },
+    ] })}</script>`
+  }
   const html = template.replace(/<title>.*<\/title>/, () => `<title>${esc(title)}</title>`).replace('<!--head-->', () => head).replace('<!--app-->', () => render(path))
   mkdirSync('dist' + path, { recursive: true })
   writeFileSync(`dist${path === '/' ? '' : path}/index.html`, html)

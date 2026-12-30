@@ -34,7 +34,7 @@ export const why = [
   'Connected systems.', 'Clear, structured delivery.', 'Support beyond launch.',
 ]
 
-export type Shot = { src: string; alt: string }
+export type Shot = { src: string; width: number; height: number; alt: string }
 export type Project = {
   slug: string; name: string; category: string; headline: string; summary: string
   url: string; domain: string; home: Shot; phone: Shot; shots: Shot[]; tags: string[]
@@ -45,22 +45,22 @@ export const projects: Project[] = [
     headline: 'Building a digital presence for a bigger stage.',
     summary: 'A national pageant organisation, online. Designed and developed by MERIDIAN.',
     url: 'https://universalindia.org/', domain: 'universalindia.org',
-    home: { src: uiHome, alt: 'Universal India homepage on desktop' },
-    phone: { src: uiPhone, alt: 'Universal India homepage on a phone' },
-    shots: [{ src: uiApply, alt: 'Universal India registration page' }, { src: uiJourney, alt: 'Universal India journey and judging section' }],
+    home: { src: uiHome, width: 1354, height: 787, alt: 'Universal India homepage on desktop' },
+    phone: { src: uiPhone, width: 320, height: 698, alt: 'Universal India homepage on a phone' },
+    shots: [{ src: uiApply, width: 1354, height: 787, alt: 'Universal India registration page' }, { src: uiJourney, width: 1354, height: 787, alt: 'Universal India journey and judging section' }],
     tags: ['Registration form', 'Image slideshow', 'Journey and judging', 'Mobile layout'] },
   { slug: 'epic-br', name: 'EPIC BR', category: 'Digital Platform',
     headline: 'Turning a business idea into a digital experience.',
     summary: 'An HR and recruitment platform in Tanzania. Designed and developed by MERIDIAN.',
     url: 'https://clienteric.vercel.app/', domain: 'clienteric.vercel.app',
-    home: { src: epHome, alt: 'EPIC BR homepage on desktop' },
-    phone: { src: epPhone, alt: 'EPIC BR homepage on a phone' },
-    shots: [{ src: epJobs, alt: 'EPIC BR job search with category filters' }, { src: epContact, alt: 'EPIC BR contact page' }],
+    home: { src: epHome, width: 1354, height: 787, alt: 'EPIC BR homepage on desktop' },
+    phone: { src: epPhone, width: 320, height: 698, alt: 'EPIC BR homepage on a phone' },
+    shots: [{ src: epJobs, width: 1354, height: 520, alt: 'EPIC BR job search with category filters' }, { src: epContact, width: 1354, height: 712, alt: 'EPIC BR contact page' }],
     tags: ['Job search and filters', 'Contact page', 'Account entry points', 'Mobile layout'] },
 ]
 
 export const concepts = [
-  { name: 'loomé', kind: 'Fashion product page', src: loome, alt: 'Concept design: loomé fashion product page' },
-  { name: 'Insect', kind: 'Collectible product page', src: insect, alt: 'Concept design: insect specimen product page' },
-  { name: 'Reload', kind: 'Brand studio landing page', src: reload, alt: 'Concept design: Reload brand studio landing page' },
+  { name: 'loomé', kind: 'Fashion product page', src: loome, width: 2047, height: 1183, alt: 'Concept design: loomé fashion product page' },
+  { name: 'Insect', kind: 'Collectible product page', src: insect, width: 1370, height: 791, alt: 'Concept design: insect specimen product page' },
+  { name: 'Reload', kind: 'Brand studio landing page', src: reload, width: 1368, height: 791, alt: 'Concept design: Reload brand studio landing page' },
 ]

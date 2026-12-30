@@ -1,17 +1,17 @@
 import { concepts, type Project, type Shot } from './data'
 
 export const Frame = ({ shot, domain }: { shot: Shot; domain: string }) => (
-  <div className="frame"><div className="bar" aria-hidden="true"><i /><i /><i /><span>{domain}</span></div><img src={shot.src} alt={shot.alt} loading="lazy" /></div>
+  <div className="frame"><div className="bar" aria-hidden="true"><i /><i /><i /><span>{domain}</span></div><img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" /></div>
 )
 
 export const Devices = ({ p }: { p: Project }) => (
-  <div className="devices"><Frame shot={p.home} domain={p.domain} /><div className="phone"><img src={p.phone.src} alt={p.phone.alt} loading="lazy" /></div></div>
+  <div className="devices"><Frame shot={p.home} domain={p.domain} /><div className="phone"><img src={p.phone.src} width={p.phone.width} height={p.phone.height} alt={p.phone.alt} loading="lazy" /></div></div>
 )
 
 export const Concepts = () => (
   <div className="concepts">{concepts.map((c, i) => (
     <figure key={c.name}>
-      <div className="frame"><img src={c.src} alt={c.alt} loading="lazy" /></div>
+      <div className="frame"><img src={c.src} width={c.width} height={c.height} alt={c.alt} loading="lazy" /></div>
       <figcaption><p className="label">Concept Design 0{i + 1}</p><h3>{c.name}</h3><p>{c.kind}</p></figcaption>
     </figure>))}
   </div>
